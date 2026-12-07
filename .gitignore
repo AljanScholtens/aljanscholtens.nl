@@ -22,3 +22,6 @@ Thumbs.db
 # Editor-specifieke mappen
 .vscode/
 .idea/
+
+# Bronfoto's fotoboek (niet committen)
+/__Print-fotoboek/

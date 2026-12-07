@@ -8,7 +8,7 @@
     "widths" (slice 400 800 1200 1600)
     "priority" (and $.prioritizeFirst (eq $index 0))
   }}
-  {{ $items = $items | append (dict "image" $image) }}
+  {{ $items = $items | append (dict "image" $image "solo" $photo.solo) }}
 {{ end }}
 <div class="c-photos-wrapper c-photos-wrapper--feed">
   {{ partial "photos.html" (dict "perRow" 2 "ordered" true "photos" $items) }}

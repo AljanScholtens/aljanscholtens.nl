@@ -187,23 +187,36 @@
     <section class="c-styleguide__section">
       <h2 class="c-heading c-heading--30">Fotofeed <small><code>shortcodes/feed.html</code> · <code>partials/photos.html</code> · <code>components.photos</code></small></h2>
       <p>Op brede schermen staan twee foto's per rij, op mobiel één. Foto's behouden hun eigen beeldverhouding. Voeg een foto toe met <code>bestand | plaats | publicatiedatum</code> in <code>content/gallery/feed.txt</code>. De datum heeft het formaat <code>JJJJ-MM-DD</code>.</p>
+      <p>Met <code>perRow="1"</code> op de shortcode is elke foto solo: een eigen rij, meer ruimte eromheen en op brede schermen nooit hoger dan het scherm. Achter de plaats zet <code>solo</code> één foto op een eigen rij en <code>duo</code> zet hem naast een andere, bijvoorbeeld <code>bestand | plaats | | duo</code>. De fotografiepagina gebruikt <code>perRow="1"</code>.</p>
       <p>Op de feedpagina laadt de eerste foto met voorrang. De overige foto's laden zodra ze in de buurt van het scherm komen.</p>
       {{ with site.GetPage "/gallery" }}
         {{ $gallery := . }}
-        {{ $photos := slice }}
         {{ range slice
-          (slice "AJS-20250119-0127-2.jpg" "Schipborg, Drenthe")
-          (slice "aljanscholtens-23.jpg" "Harz, Germany")
-          (slice "aljanscholtens-27.jpg" "Drenthe, Netherlands")
-          (slice "aljanscholtens-21.jpg" "Groningen, Netherlands")
-          (slice "aljanscholtens-24.jpg" "Friesland, Netherlands")
+          (dict "title" "Standaard: twee per rij" "photos" (slice
+            (slice "AJS-20250119-0127-2.jpg" "Schipborg, Drenthe" false)
+            (slice "aljanscholtens-23.jpg" "Harz, Germany" false)
+            (slice "aljanscholtens-27.jpg" "Drenthe, Netherlands" false)
+            (slice "aljanscholtens-21.jpg" "Groningen, Netherlands" false)
+            (slice "aljanscholtens-24.jpg" "Friesland, Netherlands" false)
+          ))
+          (dict "title" "Solo (liggend en staand), met een duo ertussen" "photos" (slice
+            (slice "AJS-20250119-0127-2.jpg" "Schipborg, Drenthe" true)
+            (slice "aljanscholtens-24.jpg" "Friesland, Netherlands" true)
+            (slice "aljanscholtens-43.jpg" "" false)
+            (slice "aljanscholtens-44.jpg" "" false)
+            (slice "aljanscholtens-21.jpg" "Groningen, Netherlands" true)
+          ))
         }}
-          {{ $res := $gallery.Resources.GetMatch (index . 0) }}
-          {{ $photos = $photos | append (dict "res" $res "place" (index . 1)) }}
+          {{ $photos := slice }}
+          {{ range .photos }}
+            {{ $res := $gallery.Resources.GetMatch (index . 0) }}
+            {{ $photos = $photos | append (dict "res" $res "place" (index . 1) "solo" (index . 2)) }}
+          {{ end }}
+          <h3 class="c-heading c-heading--10">{{ .title }}</h3>
+          <div class="c-styleguide__example">
+            {{ partial "feed.html" (dict "photos" $photos "group" "styleguide-feed") }}
+          </div>
         {{ end }}
-        <div class="c-styleguide__example">
-          {{ partial "feed.html" (dict "photos" $photos "group" "styleguide-feed") }}
-        </div>
       {{ end }}
     </section>
 

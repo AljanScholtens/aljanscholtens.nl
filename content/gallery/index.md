@@ -16,4 +16,4 @@ header_studio: false # Not required
 header_title_gradient: false # Not required
 ---
 
-{{< feed file="feed.txt" >}}{{< /feed >}}
+{{< feed file="feed.txt" perRow="1" >}}{{< /feed >}}

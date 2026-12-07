@@ -1,11 +1,16 @@
 {{/* A feed of photos, newest first (see partials/feed.html).
      One photo per line: file | place | publication date (optional, YYYY-MM-DD).
      Undated photos follow the dated photos in the order given.
+     After the place, "solo" gives a photo a row of its own and "duo" puts it
+     next to another photo, for example: file | place | 2027-01-15 | solo.
      Params: source (optional): the page whose photos are used, for example
      "/gallery". Default is the current page. With file (optional), read
-     the list from that page resource instead of the shortcode body. */}}
+     the list from that page resource instead of the shortcode body.
+     perRow (optional): "2" (default) puts photos in pairs, "1" makes every
+     photo solo unless it is marked "duo". */}}
 </div>
 {{ $page := .Page }}
+{{ $soloByDefault := eq (.Get "perRow" | default 2 | int) 1 }}
 {{ with .Get "source" }}{{ $page = site.GetPage . }}{{ end }}
 {{ $lines := .Inner }}
 {{ with .Get "file" }}
@@ -31,10 +36,18 @@
     {{ $place := "" }}
     {{ if ge (len $parts) 2 }}{{ $place = trim (index $parts 1) " " }}{{ end }}
     {{ $published := "" }}
-    {{ if ge (len $parts) 3 }}
-      {{ with trim (index $parts 2) " " }}{{ $published = time.AsTime . }}{{ end }}
+    {{ $solo := $soloByDefault }}
+    {{ range after 2 $parts }}
+      {{ $field := trim . " " }}
+      {{ if eq $field "solo" }}
+        {{ $solo = true }}
+      {{ else if eq $field "duo" }}
+        {{ $solo = false }}
+      {{ else if $field }}
+        {{ $published = time.AsTime $field }}
+      {{ end }}
     {{ end }}
-    {{ $photo := dict "res" $res "place" $place "published" $published }}
+    {{ $photo := dict "res" $res "place" $place "published" $published "solo" $solo }}
     {{ if $published }}
       {{ $dated = $dated | append $photo }}
     {{ else }}

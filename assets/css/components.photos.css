@@ -56,6 +56,27 @@
   }
 }
 
+/* Feed photo with a row of its own: more space around it, and on wide
+   screens never taller than the screen. The template sets --ratio. */
+.c-photos__item--solo {
+  @media (min-width: 750px) {
+    margin-block: var(--space-35);
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    & a {
+      max-width: calc(90vh * var(--ratio));
+      margin-inline: auto;
+    }
+  }
+}
+
 .c-photos__caption {
   display: block;
   padding-top: var(--space-20);

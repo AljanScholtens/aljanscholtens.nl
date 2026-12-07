@@ -6,7 +6,11 @@
 {{ $used := 0 }}
 {{ range .photos }}
   {{ $span := 1 }}
-  {{ if not $.perRow }}{{ $span = .span | default 12 }}{{ end }}
+  {{ if not $.perRow }}
+    {{ $span = .span | default 12 }}
+  {{ else if .solo }}
+    {{ $span = $limit }}
+  {{ end }}
   {{ if and $row (gt (add $used $span) $limit) }}
     {{ $rows = $rows | append (dict "photos" $row "used" $used) }}
     {{ $row = slice }}
@@ -36,6 +40,9 @@
     {{ end }}
     {{ $ratioSum = mul $ratioSum (div (float $slots) $count) }}
     {{ $gaps := sub $slots 1 }}
+    {{/* In the feed, a photo alone in a full row is shown solo: more space
+         around it and never taller than the screen. */}}
+    {{ $solo := and $.ordered (eq $slots 1) }}
     {{ range .photos }}
       {{ $share := div .ratio $ratioSum }}
       {{ $style := printf "--share: %.9f; --gaps: %d" $share $gaps }}
@@ -44,10 +51,15 @@
         {{/* The feed sits inside a 1240px container with 128px of desktop padding. */}}
         {{ $spacing := add 128 (mul $gaps 16) }}
         {{ $desktopMax := mul (sub 1240 $spacing) $share | int }}
-        {{ $sizes = printf "(min-width: 750px) min(%dpx, calc((100vw - %dpx) * %.9f)), calc(100vw - 32px)" $desktopMax $spacing $share }}
+        {{ $desktop := printf "min(%dpx, calc((100vw - %dpx) * %.9f))" $desktopMax $spacing $share }}
+        {{ if $solo }}
+          {{ $style = printf "%s; --ratio: %.9f" $style .ratio }}
+          {{ $desktop = printf "min(%dpx, calc(100vw - %dpx), calc(90vh * %.9f))" $desktopMax $spacing .ratio }}
+        {{ end }}
+        {{ $sizes = printf "(min-width: 750px) %s, calc(100vw - 32px)" $desktop }}
       {{ end }}
       {{ if not .image.priority }}{{ $sizes = printf "auto, %s" $sizes }}{{ end }}
-      <li class="c-photos__item" style="{{ $style | safeCSS }}">
+      <li class="c-photos__item{{ if $solo }} c-photos__item--solo{{ end }}" style="{{ $style | safeCSS }}">
         {{ partial "lightbox-photo.html" (merge .image (dict "sizes" $sizes)) }}
         {{ with .caption }}<small class="c-photos__caption">{{ . }}</small>{{ end }}
       </li>

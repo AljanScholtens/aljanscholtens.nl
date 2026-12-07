@@ -15,4 +15,4 @@ header_studio: false
 header_title_gradient: false
 ---
 
-{{< feed file="feed.txt" >}}{{< /feed >}}
+{{< feed file="feed.txt" perRow="1" >}}{{< /feed >}}
