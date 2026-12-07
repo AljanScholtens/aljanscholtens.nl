@@ -65,6 +65,11 @@
   line-height: var(--line-height-20);
 }
 
+/* The compact card (homepage) uses medium, like the other headings there. */
+.c-card--small .c-card__content .c-card__title {
+  font-weight: 500;
+}
+
 .c-card__description {
   color: var(--color-text-muted);
   margin: 0;

@@ -35,7 +35,11 @@
           {{ range (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
             {{ if not (in $projectPages .RelPermalink) }}{{ $posts = $posts | append . }}{{ end }}
           {{ end }}
-          {{ partial "article-list.html" (dict "pages" (first 5 $posts)) }}
+          <div class="c-card-grid">
+            {{ range first 4 $posts }}
+              {{ partial "article-card.html" (dict "page" . "compact" true "headingLevel" 3) }}
+            {{ end }}
+          </div>
         </div>
       </div>
     </div>

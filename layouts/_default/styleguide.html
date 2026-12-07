@@ -128,7 +128,7 @@
         {{ partial "article-card.html" (dict "page" (index $posts 0) "headingLevel" 3) }}
         {{ with $noImage }}{{ partial "article-card.html" (dict "page" . "headingLevel" 3) }}{{ end }}
       </div>
-      <h3 class="c-heading c-heading--10">c-card--small</h3>
+      <h3 class="c-heading c-heading--10">c-card--small (homepage)</h3>
       <div class="c-styleguide__example c-card-grid">
         {{ partial "article-card.html" (dict "page" (index $posts 1) "compact" true "headingLevel" 3) }}
         {{ with $noImage }}{{ partial "article-card.html" (dict "page" . "compact" true "headingLevel" 3) }}{{ end }}
@@ -137,7 +137,7 @@
 
     <section class="c-styleguide__section">
       <h2 class="c-heading c-heading--30">Artikellijst <small><code>partials/article-list.html</code> · <code>components.article-list</code></small></h2>
-      <p>Laatste artikelen op de homepage.</p>
+      <p>Lijst van artikelen onder een artikel.</p>
       <div class="c-styleguide__example">
         {{ partial "article-list.html" (dict "pages" (first 4 $posts)) }}
       </div>
