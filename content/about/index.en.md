@@ -37,6 +37,8 @@ I like going out on my own. I can stay in one spot as long as I like and see wha
 
 Some of the photos I’ve taken over the years are in my photo book [Waar Licht Ontstaat]({{< relref "/blog/2025-11-16-waar-licht-ontstaat" >}}).
 
+{{<video url="https://www.youtube.com/watch?v=G1Ga2HSu3sI" title="Why a landscape photographer? on YouTube">}}
+
 ## What else I do
 
 I co-own [Wolf Maps](https://wolfmaps.com/), a platform that lets organisations create their own interactive maps to help visitors explore. It’s used by Drentsche Aa National Park, Amsterdam&Partners and the Rotterdam Marathon, among others.

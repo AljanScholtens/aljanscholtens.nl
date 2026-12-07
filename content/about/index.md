@@ -37,6 +37,8 @@ Ik ga graag alleen op pad. Dan kan ik ergens blijven zolang ik wil en uitprobere
 
 Een deel van de foto’s die ik door de jaren heen maakte, staat in mijn fotoboek [Waar Licht Ontstaat]({{< relref "/blog/2025-11-16-waar-licht-ontstaat" >}}).
 
+{{<video url="https://www.youtube.com/watch?v=G1Ga2HSu3sI" title="Why a landscape photographer? op YouTube">}}
+
 ## Wat ik nog meer doe
 
 Ik ben mede-eigenaar van [Wolf Maps](https://wolfmaps.com/), een kaartplatform waarmee organisaties zelf interactieve kaarten maken die hun bezoekers helpen op ontdekking te gaan. Onder andere Nationaal Park Drentsche Aa, Amsterdam&Partners en de Marathon van Rotterdam gebruiken het platform.

@@ -24,3 +24,12 @@ Wander the sandy paths of the Holten on a grey day and you might not see straigh
 Walking the same paths again and again quiets your mind and gives your eyes room. Even after five years, I still find places I had been walking past at a few metres’ distance all along. It amazes me every time that something so close can go unnoticed for so long. As if nature reveals a little more of itself with every visit.
 
 This zine is a first taste of a photo book in the making about the Holten near Vries. In it, landscapes and animals are joined by stories from people who know, manage and experience the area.
+
+{{<photos perRow="2">}}
+AJS-20260104-7425.jpg
+AJS-20260418-2263.jpg
+AJS-20250522-2067.jpg
+AJS-20261003-5295.jpg
+AJS-20261006-5919.jpg
+AJS-20261110-8018.jpg
+{{</photos>}}

@@ -24,3 +24,12 @@ Wie op een grijze dag over de zandpaden van de Holten struint, ziet misschien ni
 Door telkens dezelfde paden te lopen, wordt het rustiger in je hoofd en krijgen je ogen de ruimte. Zelfs na vijf jaar ontdek ik plekken waar ik al die tijd op een paar meter afstand aan voorbijliep. Telkens verbaast het me dat iets zo dichtbij zo lang onopgemerkt kan blijven. Alsof de natuur bij ieder bezoek iets meer van zichzelf prijsgeeft.
 
 Deze zine is een voorproefje van een fotoboek in wording over de Vriezer Holten. Landschappen en dieren krijgen daarin gezelschap van verhalen van mensen die het gebied kennen, beheren en beleven.
+
+{{<photos perRow="2">}}
+AJS-20260104-7425.jpg
+AJS-20260418-2263.jpg
+AJS-20250522-2067.jpg
+AJS-20261003-5295.jpg
+AJS-20261006-5919.jpg
+AJS-20261110-8018.jpg
+{{</photos>}}
